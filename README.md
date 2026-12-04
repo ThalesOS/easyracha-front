@@ -1,6 +1,11 @@
 # EasyRacha Front-end (React + Vite)
 
-Interface web mobile-first do **EasyRacha**, conectada à API Spring Boot (`easyracha-api`) via JWT para organização de rachas de futebol, check-in de jogadores, controle de pagamento, sorteio de times e acompanhamento financeiro em tempo real.
+Interface web mobile-first e responsiva do **EasyRacha**, conectada à API Spring Boot (`easyracha-api`) via JWT para organização de rachas de futebol, check-in de jogadores, controle de pagamento, sorteio de times e acompanhamento financeiro em tempo real.
+
+## 🌐 Aplicação Implantada
+- **Front-end (Vercel):** https://easyracha-front.vercel.app
+- **API Back-end (Render):** https://easyracha-api.onrender.com
+- **Repositório Back-end:** https://github.com/ThalesOS/easyracha-api
 
 ## Tecnologias
 - **React 18** + **Vite 4**
