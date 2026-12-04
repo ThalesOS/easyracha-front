@@ -1,0 +1,159 @@
+.container {
+  background-color: #121212;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 24px 36px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0 10px;
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.stepIndicator {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepBar {
+  flex: 1;
+  height: 4px;
+  background-color: #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stepFill {
+  height: 100%;
+  background-color: #FF6B00;
+  border-radius: 4px;
+}
+
+.stepText {
+  font-size: 0.8rem;
+  color: #888;
+  white-space: nowrap;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #FF6B00;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.iconWrapper {
+  margin-bottom: 36px;
+}
+
+/* Form */
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input {
+  background-color: #1E1E1E;
+  border: 1px solid #333;
+  border-radius: 12px;
+  color: #ffffff;
+  padding: 16px;
+  font-size: 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input::placeholder {
+  color: #666;
+}
+
+.input:focus {
+  border-color: #FF6B00;
+}
+
+.error {
+  color: #ff4444;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+}
+
+.btnPrimary {
+  background-color: #FF6B00;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background-color: #e05e00;
+}
+
+.btnPrimary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnSecondary {
+  background-color: transparent;
+  color: #FF6B00;
+  border: 2px solid #FF6B00;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.btnSecondary:hover:not(:disabled) {
+  background-color: rgba(255, 107, 0, 0.1);
+}
+
+.btnSecondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

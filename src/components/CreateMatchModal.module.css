@@ -1,0 +1,111 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal {
+  width: 100%;
+  max-width: 440px;
+  background-color: #1E1E1E;
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modalTitle {
+  color: #FF6B00;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: #aaa;
+  padding: 4px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: #bbb;
+}
+
+.input {
+  background-color: #121212;
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: #ffffff;
+  padding: 11px 12px;
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #FF6B00;
+}
+
+.error {
+  color: #ff5555;
+  font-size: 0.82rem;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.cancelBtn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid #444;
+  color: #ccc;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.saveBtn {
+  flex: 1;
+  background-color: #FF6B00;
+  border: none;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 700;
+}
+
+.saveBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
