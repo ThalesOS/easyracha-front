@@ -18,7 +18,8 @@ dist-ssr
 .idea
 .DS_Store
 *.suo
-*.ntvsca
+*.ntvs*
 *.njsproj
 *.sln
 *.sw?
+.kiro/
