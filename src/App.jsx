@@ -1,47 +1,132 @@
-import React, { useEffect } from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { AuthProvider, useAuth } from './context/AuthContext'
-import { setAuthToken } from './services/api'
-import LoginPage from './pages/LoginPage'
-import MatchesPage from './pages/MatchesPage'
-import CheckinPage from './pages/CheckinPage'
-import RateioPage from './pages/RateioPage'
-import PerfilPage from './pages/PerfilPage'
-import AnalyticsPage from './pages/AnalyticsPage'
+import React, { useState, useEffect, useCallback } from 'react';
+import api from './services/api';
+import AuthPage from './pages/AuthPage';
+import MatchList from './pages/MatchList';
+import CheckIn from './pages/CheckIn';
+import Rateio from './pages/Rateio';
+import ProfilePage from './pages/ProfilePage';
+import AnalyticsPage from './pages/AnalyticsPage';
 
-function TokenSync() {
-  const { token } = useAuth()
-  useEffect(() => { setAuthToken(token) }, [token])
-  return null
-}
-
-function PrivateRoute({ children }) {
-  const { auth } = useAuth()
-  if (!auth) return <Navigate to="/login" replace />
-  return children
-}
-
-function PublicRoute({ children }) {
-  const { auth } = useAuth()
-  if (auth) return <Navigate to="/" replace />
-  return children
-}
-
+// Screens: 'matches' | 'checkin' | 'rateio' | 'profile' | 'analytics'
 export default function App() {
+  const [userProfile, setUserProfile] = useState(null);
+  const [authChecking, setAuthChecking] = useState(true);
+  const [screen, setScreen] = useState('matches');
+  const [selectedMatch, setSelectedMatch] = useState(null);
+
+  const loadProfile = useCallback(async () => {
+    const token = localStorage.getItem('easyracha_token');
+    if (!token) {
+      setUserProfile(null);
+      setAuthChecking(false);
+      return;
+    }
+
+    try {
+      const res = await api.get('/auth/me');
+      setUserProfile(res.data);
+    } catch (err) {
+      localStorage.removeItem('easyracha_token');
+      setUserProfile(null);
+    } finally {
+      setAuthChecking(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadProfile();
+
+    const handleUnauthorized = () => {
+      setUserProfile(null);
+      setScreen('matches');
+      setSelectedMatch(null);
+    };
+
+    window.addEventListener('easyracha:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('easyracha:unauthorized', handleUnauthorized);
+  }, [loadProfile]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('easyracha_token');
+    setUserProfile(null);
+    setScreen('matches');
+    setSelectedMatch(null);
+  };
+
+  const handleCheckIn = (match) => {
+    setSelectedMatch(match);
+    setScreen('checkin');
+  };
+
+  const handleOpenRateio = (match) => {
+    setSelectedMatch(match);
+    setScreen('rateio');
+  };
+
+  const handleCheckInSuccess = async (match, goToRateio) => {
+    await loadProfile();
+    if (goToRateio) {
+      setSelectedMatch(match);
+      setScreen('rateio');
+    } else {
+      setScreen('matches');
+    }
+  };
+
+  const handleBackToMatches = () => {
+    setScreen('matches');
+    setSelectedMatch(null);
+  };
+
+  if (authChecking) {
+    return (
+      <div style={{ color: '#888', textAlign: 'center', marginTop: '80px' }}>
+        Carregando EasyRacha...
+      </div>
+    );
+  }
+
+  if (!userProfile) {
+    return <AuthPage onAuthSuccess={loadProfile} />;
+  }
+
   return (
-    <AuthProvider>
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <TokenSync />
-        <Routes>
-          <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
-          <Route path="/" element={<PrivateRoute><MatchesPage /></PrivateRoute>} />
-          <Route path="/checkin/:matchId" element={<PrivateRoute><CheckinPage /></PrivateRoute>} />
-          <Route path="/rateio/:matchId" element={<PrivateRoute><RateioPage /></PrivateRoute>} />
-          <Route path="/perfil" element={<PrivateRoute><PerfilPage /></PrivateRoute>} />
-          <Route path="/analytics" element={<PrivateRoute><AnalyticsPage /></PrivateRoute>} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
-  )
+    <>
+      {screen === 'matches' && (
+        <MatchList
+          userProfile={userProfile}
+          onCheckIn={handleCheckIn}
+          onOpenRateio={handleOpenRateio}
+          onChangeTab={setScreen}
+          onProfileSync={loadProfile}
+        />
+      )}
+      {screen === 'checkin' && selectedMatch && (
+        <CheckIn
+          match={selectedMatch}
+          userProfile={userProfile}
+          onBack={handleBackToMatches}
+          onSuccess={handleCheckInSuccess}
+        />
+      )}
+      {screen === 'rateio' && selectedMatch && (
+        <Rateio
+          match={selectedMatch}
+          userProfile={userProfile}
+          onBack={handleBackToMatches}
+        />
+      )}
+      {screen === 'profile' && (
+        <ProfilePage
+          userProfile={userProfile}
+          onRefreshProfile={loadProfile}
+          onLogout={handleLogout}
+          onChangeTab={setScreen}
+        />
+      )}
+      {screen === 'analytics' && (
+        <AnalyticsPage onChangeTab={setScreen} />
+      )}
+    </>
+  );
 }
