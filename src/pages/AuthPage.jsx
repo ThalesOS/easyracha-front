@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import styles from './AuthPage.module.css';
 import { Trophy, Mail, Lock, User } from 'lucide-react';
@@ -13,6 +13,11 @@ export default function AuthPage({ onAuthSuccess }) {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    // Acorda a API no Render em segundo plano assim que a tela abre
+    api.get('/health').catch(() => {});
+  }, []);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -181,7 +186,7 @@ export default function AuthPage({ onAuthSuccess }) {
 
           <button type="submit" className={styles.submitBtn} disabled={loading}>
             {loading
-              ? 'Carregando...'
+              ? 'Conectando ao servidor...'
               : mode === 'login'
               ? 'Entrar no EasyRacha'
               : 'Criar Conta'}
